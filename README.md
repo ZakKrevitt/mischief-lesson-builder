@@ -8,7 +8,10 @@ The sample is a five-section lesson on how ancient water clocks keep time (`samp
 
 ![The pressure diagram from the sample](media/sample-diagram.png)
 
-Real output from the scenes goes in `media/` after the first paid run.
+
+![Section 1 scene](media/sample-section1.gif)
+
+Real run: section 1's still for $0.138 in 16.7 s, and a 3 s 480p clip for $0.015 in 25.1 s.
 
 ## Copy for AI
 
