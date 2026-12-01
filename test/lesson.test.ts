@@ -183,6 +183,6 @@ test("CLI: a failed clip makes the command exit 1, with no next step", async () 
   child.stderr.on("data", (d) => (out += d));
   const code = await new Promise<number | null>((r) => child.on("close", r));
   assert.equal(code, 1, out);
-  assert.match(out, /1 of 1 scenes failed \(see above\)/);
+  assert.match(out, /1 of 1 scenes not made \(see above\)/);
   assert.doesNotMatch(out, /Next:/);
 });
