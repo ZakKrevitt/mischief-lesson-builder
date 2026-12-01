@@ -49,6 +49,11 @@ test("steps: data-step groups are found, and later steps are hidden", () => {
   assert.match(at1, /data-step="3" display="none"/);
   assert.doesNotMatch(at1, /data-step="1" display/);
   assert.deepEqual(stepsOf(box("<rect/>")), []);
+  // A group that already sets display gets it replaced, never doubled (invalid XML).
+  const shown = svgAtStep(box(`<g data-step="2" display="inline"><rect/></g><rect data-step='3' display='block'/>`), 1);
+  assert.match(shown, /<g data-step="2" display="none">/);
+  assert.match(shown, /<rect data-step='3' display="none"\/>/);
+  assert.doesNotMatch(shown, /inline|block/);
 });
 
 test("revealTimes follows sentences, or spreads evenly when there are fewer sentences than steps", () => {
@@ -185,4 +190,36 @@ test("CLI: a failed clip makes the command exit 1, with no next step", async () 
   assert.equal(code, 1, out);
   assert.match(out, /1 of 1 scenes not made \(see above\)/);
   assert.doesNotMatch(out, /Next:/);
+});
+
+test("captions use the script when alignment came back without timestamps", async () => {
+  const untimed = await startFake({ transcribe: () => ({ text: "garbled words", usage: { cost: 0.0001 } }) });
+  useFake(untimed);
+  try {
+    const { writeFile: wf } = await import("node:fs/promises");
+    const file = join(tmpdir(), `untimed-${process.pid}.json`);
+    await wf(file, JSON.stringify({ ...sample, sections: sample.sections.slice(1, 2) }));
+    const b = await build.importLesson(file, "untimed", quiet);
+    await build.makeVoice(b, { align: true });
+    const out = await build.assemble(b, { draft: true });
+    const srt = await readFile(out.srt, "utf8");
+    assert.doesNotMatch(srt, /garbled/);
+    assert.match(srt, /The oldest kind is a vessel filled with water\./);
+  } finally {
+    await untimed.close();
+    useFake(fake);
+  }
+});
+
+test("CLI: plan reports what the plan call cost in this run", async () => {
+  const { spawn } = await import("node:child_process");
+  const child = spawn(process.execPath, ["--import", "tsx", "src/app/cli.ts", "plan", "How sundials work", "--name", "plancost"], { env: process.env });
+  let out = "";
+  child.stdout.on("data", (d) => (out += d));
+  child.stderr.on("data", (d) => (out += d));
+  assert.equal(await new Promise((r) => child.on("close", r)), 0, out);
+  const m = out.match(/this run (\$[\d.]+), lesson total (\$[\d.]+)/);
+  assert.ok(m, out);
+  assert.equal(m[1], m[2], "a new lesson's whole total is this run's");
+  assert.notEqual(m[1], "$0.000");
 });

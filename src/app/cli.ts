@@ -49,8 +49,12 @@ const need = (what: string) => {
   return v;
 };
 async function track(b: Build): Promise<Build> {
-  opened = { ledger: b.store.ledger, before: (await ledgerTotals(b.store.ledger)).usd };
+  await trackStore(b.store);
   return b;
+}
+/** The ledger total before this run spends anything, so the run total is only this run. */
+async function trackStore(store: { ledger: string }) {
+  opened = { ledger: store.ledger, before: (await ledgerTotals(store.ledger)).usd };
 }
 const open = async () => track(await openLesson(need("the lesson name")));
 const sectionList = () => (values.section ?? []).flatMap((s) => s.split(",")).map(Number);
@@ -79,7 +83,7 @@ async function main() {
       const topic = need('a topic, in quotes');
       console.log(`Plan: one ${config.chatModel} call, usually under $0.01.`);
       if (values["dry-run"]) return;
-      const b = await track(await planLesson(topic, { name: values.name, audience: values.audience, sections: values.sections ? Number(values.sections) : undefined, style: values.style }));
+      const b = await planLesson(topic, { name: values.name, audience: values.audience, sections: values.sections ? Number(values.sections) : undefined, style: values.style, onStore: trackStore });
       console.log(`\nScript written to ${b.dir}/lesson.json: "${b.lesson.title}", ${b.lesson.sections.length} sections. Edit it freely.`);
       await review(b);
       return;
