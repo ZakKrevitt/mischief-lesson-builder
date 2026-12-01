@@ -105,7 +105,13 @@ async function main() {
       const n = sectionNumbers(b, sectionList(), "scene").length;
       console.log(`Scenes: ${n} mischief clips, ${duration} s at ${resolution}, about ${money(n * estimateCostUsd(duration, resolution))} before cached ones.`);
       if (values["dry-run"]) return;
-      await makeScenes(b, { sections: sectionList(), duration, resolution, retryFailed: values["retry-failed"] });
+      const results = await makeScenes(b, { sections: sectionList(), duration, resolution, retryFailed: values["retry-failed"] });
+      const failed = results.filter((r) => r.state === "failed");
+      if (failed.length) {
+        console.log(`${failed.length} of ${results.length} scenes failed (see above). Finished ones are kept; run npm run scenes -- ${b.name} again to finish the rest.`);
+        process.exitCode = 1;
+        return;
+      }
       console.log(`Next: npm run voice -- ${b.name}`);
       return;
     }

@@ -173,3 +173,16 @@ test("CLI: .env is loaded before the config is read", async () => {
   assert.equal(res.status, 0, res.stderr);
   assert.match(res.stdout, /\(sarah\)/);
 });
+
+test("CLI: a failed clip makes the command exit 1, with no next step", async () => {
+  const { spawn } = await import("node:child_process");
+  fake.failNext("/api/v1/videos", 401);
+  const child = spawn(process.execPath, ["--import", "tsx", "src/app/cli.ts", "scenes", "e2e", "--duration", "3"], { env: process.env });
+  let out = "";
+  child.stdout.on("data", (d) => (out += d));
+  child.stderr.on("data", (d) => (out += d));
+  const code = await new Promise<number | null>((r) => child.on("close", r));
+  assert.equal(code, 1, out);
+  assert.match(out, /1 of 1 scenes failed \(see above\)/);
+  assert.doesNotMatch(out, /Next:/);
+});
