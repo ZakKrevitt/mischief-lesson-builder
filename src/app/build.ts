@@ -126,20 +126,23 @@ export async function renderDiagrams(b: Build): Promise<Map<number, string[]>> {
 }
 
 /** The estimate for everything paid that is not made yet. */
-export async function estimateRemaining(b: Build): Promise<{ stills: number; scenes: number; voice: number | null; total: number | null }> {
-  let stills = 0;
+export async function estimateRemaining(b: Build): Promise<{ stills: number | null; scenes: number; voice: number | null; total: number | null }> {
+  const perStill = estimateUsd(config.imageModel, { images: 1 });
+  let stillsNeeded = 0;
   let scenes = 0;
   let chars = 0;
   for (const n of sectionNumbers(b)) {
     const s = b.lesson.sections[n - 1]!;
     if (s.visual.kind === "scene") {
-      if (!(await stillPath(b, n))) stills += estimateUsd(config.imageModel, { images: 1 }) ?? 0;
+      if (!(await stillPath(b, n))) stillsNeeded++;
       if (!(await clipPath(b, n))) scenes += estimateCostUsd(5, "480p");
     }
     if (!(await voicePath(b, n))) chars += s.narration.length;
   }
   const voice = chars ? estimateUsd(config.speechModel, { characters: chars }) : 0;
-  return { stills, scenes, voice, total: voice === null ? null : stills + scenes + voice };
+  // A model with no price on file makes its line, and the total, "cost unknown", never $0.
+  const stills = stillsNeeded === 0 ? 0 : perStill === null ? null : perStill * stillsNeeded;
+  return { stills, scenes, voice, total: voice === null || stills === null ? null : stills + scenes + voice };
 }
 
 /** A local page with the whole script, every diagram step, and every scene still or its prompt. */

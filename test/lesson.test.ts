@@ -160,3 +160,16 @@ test("CLI: --dry-run prints the estimate and spends nothing; plan --from imports
   assert.match(dry.stdout, /Scenes: 2 mischief clips, 5 s at 480p, about \$0\.050/);
   assert.equal(fake.requests.length, before);
 });
+
+test("CLI: .env is loaded before the config is read", async () => {
+  const { mkdtemp, writeFile } = await import("node:fs/promises");
+  const cwd = await mkdtemp(join(tmpdir(), "lesson-env-"));
+  await writeFile(join(cwd, ".env"), `MISCHIEF_VOICE=sarah\nMISCHIEF_RUNS_DIR=${runs}\n`);
+  const env = { ...process.env };
+  delete env.MISCHIEF_VOICE;
+  delete env.MISCHIEF_RUNS_DIR;
+  const tsx = join(process.cwd(), "node_modules", "tsx", "dist", "esm", "index.mjs");
+  const res = spawnSync(process.execPath, ["--import", tsx, join(process.cwd(), "src/app/cli.ts"), "voice", "cli", "--dry-run"], { encoding: "utf8", env, cwd });
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /\(sarah\)/);
+});

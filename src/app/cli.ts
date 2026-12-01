@@ -4,6 +4,7 @@
  * again only pays for what changed.
  */
 
+import "./env.ts";
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -16,7 +17,6 @@ import {
   assemble, estimateRemaining, estimateVoice, importLesson, makeScenes, makeStills, makeVoice, openLesson, planLesson, sectionNumbers, status, writeReview, type Build,
 } from "./build.ts";
 
-if (existsSync(".env")) process.loadEnvFile(".env");
 
 const [command, ...rest] = process.argv.slice(2);
 const { values, positionals } = parseArgs({
@@ -91,7 +91,8 @@ async function main() {
     case "stills": {
       const b = await open();
       const n = sectionNumbers(b, sectionList(), "scene").length;
-      console.log(`Stills: ${n} scene sections with ${config.imageModel}, about ${money((estimateUsd(config.imageModel, { images: 1 }) ?? 0) * n)} before cached ones.`);
+      const perStill = estimateUsd(config.imageModel, { images: 1 });
+      console.log(`Stills: ${n} scene sections with ${config.imageModel}, about ${money(perStill === null ? null : perStill * n)} before cached ones.`);
       if (values["dry-run"]) return;
       await makeStills(b, { sections: sectionList(), again: values.again });
       console.log(`Next: npm run scenes -- ${b.name}`);

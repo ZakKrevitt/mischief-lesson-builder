@@ -12,14 +12,13 @@
  * lesson to runs/sample/draft.mp4 (free), with the diagrams revealed in time.
  */
 
-import { existsSync } from "node:fs";
+import "../src/app/env.ts";
 import { appendFile, copyFile, mkdir } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { ledgerTotals, money, seconds } from "../src/lib/store.ts";
 import { ffmpeg, makeGif, requireFfmpeg } from "../src/lib/ffmpeg.ts";
 import { assemble, importLesson, makeScenes, makeStills, renderDiagrams, writeReview } from "../src/app/build.ts";
 
-if (existsSync(".env")) process.loadEnvFile(".env");
 const { values } = parseArgs({ options: { section: { type: "string", default: "1" }, name: { type: "string", default: "sample" } } });
 const n = Number(values.section);
 const started = Date.now();
