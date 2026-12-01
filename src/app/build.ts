@@ -74,7 +74,7 @@ const scene = (b: Build, n: number) => b.lesson.sections[n - 1]!.visual as Scene
 
 // 1. Plan
 
-export async function planLesson(topic: string, opts: { audience?: string; sections?: number; style?: string; name?: string; log?: (l: string) => void } = {}): Promise<Build> {
+export async function planLesson(topic: string, opts: { audience?: string; sections?: number; style?: string; name?: string; log?: (l: string) => void; onStore?: (store: Store) => Promise<void> } = {}): Promise<Build> {
   const log = opts.log ?? console.log;
   const name = opts.name ?? freeName(topic.split(/\s+/).slice(0, 5).join(" "));
   assertName(name);
@@ -85,6 +85,7 @@ export async function planLesson(topic: string, opts: { audience?: string; secti
   const audience = opts.audience ?? "curious adults with no background in the subject";
   const style = opts.style ?? config.style;
   const store = new Store(dir, log);
+  await opts.onStore?.(store);
   const { value } = await store.json("plan", "lesson script", { model: config.chatModel, topic, audience, sections, style }, () =>
     chatJson({ model: config.chatModel, messages: lessonMessages(topic, audience, sections, style) }, { title: config.title }),
   );
@@ -372,7 +373,10 @@ export async function assemble(b: Build, opts: { burn?: boolean; gif?: boolean; 
       audios.push(p.voice ? toWav(p.voice.path, join(tmp, `a${i}.wav`), Math.max(0, len - p.voice.seconds)) : silenceWav(len, join(tmp, `a${i}.wav`)));
       const narration = b.lesson.sections[p.section - 1]!.narration;
       const aligned = p.voice ? await alignment(b, p.section) : null;
-      cues.push(...(aligned ? cuesFor(aligned, p.voice!.seconds, prevEnd) : fromText(narration, p.voice?.seconds ?? len - 0.6, prevEnd)));
+      // Only real timestamps beat the script: a transcript without them would put its own
+      // (possibly wrong or empty) text in place of the known narration.
+      const timed = aligned && ((aligned.words?.length ?? 0) > 0 || (aligned.segments?.length ?? 0) > 0);
+      cues.push(...(timed ? cuesFor(aligned, p.voice!.seconds, prevEnd) : fromText(narration, p.voice?.seconds ?? len - 0.6, prevEnd)));
       prevEnd = end;
     }
     const picture = concatVideos(videos, join(tmp, "picture.mp4"), tmp);

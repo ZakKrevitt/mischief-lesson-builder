@@ -136,7 +136,11 @@ export function stepsOf(svg: string): number[] {
 
 /** The SVG as it looks once `step` has been revealed: later steps are hidden. */
 export function svgAtStep(svg: string, step: number): string {
-  return svg.replace(/data-step\s*=\s*["'](\d+)["']/g, (m, n) => (Number(n) > step ? `${m} display="none"` : m));
+  // Hide whole opening tags of later steps, replacing any display they already set:
+  // a second display attribute would be invalid XML.
+  return svg.replace(/<([A-Za-z][\w:-]*)(\s[^>]*?\bdata-step\s*=\s*["'](\d+)["'][^>]*?)(\/?)>/g, (m, tag, attrs, n, slash) =>
+    Number(n) > step ? `<${tag}${attrs.replace(/\sdisplay\s*=\s*("[^"]*"|'[^']*')/g, "")} display="none"${slash}>` : m,
+  );
 }
 
 /**
