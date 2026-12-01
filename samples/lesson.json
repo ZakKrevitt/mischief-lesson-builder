@@ -1,0 +1,50 @@
+{
+  "title": "How a water clock keeps time",
+  "topic": "How ancient water clocks measured hours",
+  "audience": "curious adults with no background in the subject",
+  "style": "Weathered relic look: chalk-white carved stone fused with oxidized green bronze and polished brass trim, muted grey-green, bone white and verdigris with warm brass highlights, soft overcast museum light, drifting dust, monumental and still",
+  "sections": [
+    {
+      "heading": "Time from water",
+      "narration": "Long before clocks had gears, people measured the hours with water. The idea is simple: let water flow at a known pace, and read the time from how much has moved. The Greeks called it a clepsydra, a water thief.",
+      "visual": {
+        "kind": "scene",
+        "image": "An ancient carved stone water clock vessel standing on a plinth in a quiet temple courtyard, a thin stream of water falling from a bronze spout near its base into a stone basin",
+        "motion": "A slow push in toward the vessel while the thin stream of water falls steadily and dust drifts through the light."
+      }
+    },
+    {
+      "heading": "The outflow clock",
+      "narration": "The oldest kind is a vessel filled with water. A small hole near the bottom lets it drip out. Marks on the inside wall show how far the level has fallen, and so how many hours have passed.",
+      "visual": {
+        "kind": "diagram",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f4f1ea\"/><text x=\"640\" y=\"84\" font-size=\"40\" font-weight=\"700\" fill=\"#23302c\" text-anchor=\"middle\">An outflow water clock</text><g data-step=\"1\"><rect x=\"466\" y=\"230\" width=\"348\" height=\"364\" fill=\"#3f8f86\" opacity=\"0.85\"/><path d=\"M460 150 V600 H820 V150\" fill=\"none\" stroke=\"#23302c\" stroke-width=\"8\" stroke-linejoin=\"round\"/><text x=\"440\" y=\"250\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"end\">full of water</text></g><g data-step=\"2\"><circle cx=\"824\" cy=\"578\" r=\"7\" fill=\"#23302c\"/><circle cx=\"858\" cy=\"606\" r=\"9\" fill=\"#3f8f86\"/><circle cx=\"872\" cy=\"646\" r=\"9\" fill=\"#3f8f86\"/><circle cx=\"882\" cy=\"684\" r=\"9\" fill=\"#3f8f86\"/><text x=\"900\" y=\"584\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"start\">small hole</text></g><g data-step=\"3\"><g stroke=\"#b8893a\" stroke-width=\"6\"><line x1=\"466\" y1=\"320\" x2=\"530\" y2=\"320\"/><line x1=\"466\" y1=\"410\" x2=\"530\" y2=\"410\"/><line x1=\"466\" y1=\"500\" x2=\"530\" y2=\"500\"/></g><text x=\"440\" y=\"330\" font-size=\"30\" fill=\"#b8893a\" text-anchor=\"end\">hour marks</text></g></svg>"
+      }
+    },
+    {
+      "heading": "The catch",
+      "narration": "Water does not leave at a steady pace. When the vessel is full, more water presses down on the hole, so it pours out faster, and the level falls quickly at first, then slowly. A straight-sided vessel would need its hour marks spaced unevenly. Egyptian makers sloped the walls, wider at the top, to even this out.",
+      "visual": {
+        "kind": "diagram",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f4f1ea\"/><text x=\"640\" y=\"84\" font-size=\"40\" font-weight=\"700\" fill=\"#23302c\" text-anchor=\"middle\">The water does not fall evenly</text><g stroke=\"#23302c\" stroke-width=\"5\" fill=\"none\"><path d=\"M240 160 V600 H1040\"/></g><text x=\"240\" y=\"140\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"start\">water level</text><text x=\"1040\" y=\"650\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"end\">time</text><g data-step=\"1\"><path d=\"M240 190 Q 560 600 960 600\" fill=\"none\" stroke=\"#3f8f86\" stroke-width=\"8\"/><text x=\"270\" y=\"530\" font-size=\"30\" fill=\"#3f8f86\" text-anchor=\"start\">fast, then slow</text></g><g data-step=\"2\"><path d=\"M240 190 L960 600\" fill=\"none\" stroke=\"#b8893a\" stroke-width=\"6\" stroke-dasharray=\"18 14\"/><text x=\"700\" y=\"420\" font-size=\"30\" fill=\"#b8893a\" text-anchor=\"start\">steady</text></g><g data-step=\"3\"><path d=\"M1090 220 H1210 L1190 420 H1110 Z\" fill=\"#3f8f86\" opacity=\"0.85\" stroke=\"#23302c\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"1150\" y=\"470\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"middle\">sloped walls</text></g></svg>"
+      }
+    },
+    {
+      "heading": "Keep the pressure steady",
+      "narration": "The better fix is to keep the pressure the same. A supply tank is kept full to the brim, and any extra spills over, so water drips from it at an even pace. The drips fill a second vessel, and a float rises with the water, carrying a pointer up an hour scale.",
+      "visual": {
+        "kind": "diagram",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#f4f1ea\"/><text x=\"640\" y=\"84\" font-size=\"40\" font-weight=\"700\" fill=\"#23302c\" text-anchor=\"middle\">Keep the pressure steady</text><g data-step=\"1\"><rect x=\"306\" y=\"170\" width=\"248\" height=\"120\" fill=\"#3f8f86\" opacity=\"0.85\"/><path d=\"M300 150 V300 H560 V150\" fill=\"none\" stroke=\"#23302c\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M250 120 H330 V172\" fill=\"none\" stroke=\"#23302c\" stroke-width=\"6\"/><path d=\"M560 176 H640 V250\" fill=\"none\" stroke=\"#23302c\" stroke-width=\"6\"/><circle cx=\"640\" cy=\"276\" r=\"8\" fill=\"#3f8f86\"/><text x=\"280\" y=\"240\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"end\">kept full</text><text x=\"660\" y=\"190\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"start\">overflow</text></g><g data-step=\"2\"><circle cx=\"430\" cy=\"322\" r=\"8\" fill=\"#3f8f86\"/><circle cx=\"430\" cy=\"352\" r=\"8\" fill=\"#3f8f86\"/><circle cx=\"430\" cy=\"382\" r=\"8\" fill=\"#3f8f86\"/><text x=\"460\" y=\"362\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"start\">steady drip</text><rect x=\"306\" y=\"500\" width=\"248\" height=\"134\" fill=\"#3f8f86\" opacity=\"0.85\"/><path d=\"M300 410 V640 H560 V410\" fill=\"none\" stroke=\"#23302c\" stroke-width=\"7\" stroke-linejoin=\"round\"/></g><g data-step=\"3\"><rect x=\"360\" y=\"482\" width=\"120\" height=\"26\" rx=\"6\" fill=\"#b8893a\"/><line x1=\"420\" y1=\"482\" x2=\"420\" y2=\"430\" stroke=\"#b8893a\" stroke-width=\"6\"/><line x1=\"420\" y1=\"430\" x2=\"780\" y2=\"430\" stroke=\"#b8893a\" stroke-width=\"6\"/><path d=\"M780 418 L800 430 L780 442 Z\" fill=\"#b8893a\"/><text x=\"280\" y=\"500\" font-size=\"30\" fill=\"#b8893a\" text-anchor=\"end\">float</text><line x1=\"820\" y1=\"200\" x2=\"820\" y2=\"640\" stroke=\"#23302c\" stroke-width=\"5\"/><line x1=\"820\" y1=\"240\" x2=\"860\" y2=\"240\" stroke=\"#23302c\" stroke-width=\"5\"/><line x1=\"820\" y1=\"320\" x2=\"860\" y2=\"320\" stroke=\"#23302c\" stroke-width=\"5\"/><line x1=\"820\" y1=\"400\" x2=\"860\" y2=\"400\" stroke=\"#23302c\" stroke-width=\"5\"/><line x1=\"820\" y1=\"480\" x2=\"860\" y2=\"480\" stroke=\"#23302c\" stroke-width=\"5\"/><line x1=\"820\" y1=\"560\" x2=\"860\" y2=\"560\" stroke=\"#23302c\" stroke-width=\"5\"/><line x1=\"820\" y1=\"640\" x2=\"860\" y2=\"640\" stroke=\"#23302c\" stroke-width=\"5\"/><text x=\"880\" y=\"330\" font-size=\"30\" fill=\"#23302c\" text-anchor=\"start\">hour scale</text></g></svg>"
+      }
+    },
+    {
+      "heading": "Reading the hours",
+      "narration": "Engineers in Alexandria were building clocks like this more than two thousand years ago. The same idea, a steady flow measured over time, still sits inside many of the instruments we use today.",
+      "visual": {
+        "kind": "scene",
+        "image": "A polished brass float and pointer rising slowly beside a carved stone column engraved with plain hour lines, water glinting in a verdigris bronze tank below",
+        "motion": "A slow upward tilt following the pointer as it rises along the stone column, ripples moving across the water below."
+      }
+    }
+  ]
+}

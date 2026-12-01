@@ -1,0 +1,35 @@
+{
+  "name": "mischief-lesson-builder",
+  "version": "0.1.0",
+  "description": "A topic in, a narrated lesson video out: a script, diagrams drawn as code and revealed step by step, mischief scenes, narration and captions",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "plan": "tsx src/app/cli.ts plan",
+    "review": "tsx src/app/cli.ts review",
+    "stills": "tsx src/app/cli.ts stills",
+    "scenes": "tsx src/app/cli.ts scenes",
+    "voice": "tsx src/app/cli.ts voice",
+    "assemble": "tsx src/app/cli.ts assemble",
+    "status": "tsx src/app/cli.ts status",
+    "projects": "tsx src/app/cli.ts projects",
+    "models": "tsx scripts/models.ts",
+    "test-run": "tsx scripts/test-run.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check-keys": "bash scripts/check-keys.sh",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
